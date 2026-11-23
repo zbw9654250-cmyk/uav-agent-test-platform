@@ -1,0 +1,16 @@
+top_k_candidates: 20
+top_k_context: 8
+max_chunk_chars: 3600
+min_score: 0.05
+default_collection: uav_rag_public_v1
+retrieval_mode: hybrid_dense_bge_m3_bm25
+dense_weight: 0.65
+sparse_weight: 0.35
+sparse_method: bm25
+bm25_k1: 1.2
+bm25_b: 0.75
+reranker: score_fusion_v1
+embedding_model: BAAI/bge-m3
+embedding_dimension: 1024
+distance: Cosine
+qdrant_url: http://127.0.0.1:6333

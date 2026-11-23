@@ -1,0 +1,304 @@
+{
+  "schema": "uav_sft_public_manifest_v1",
+  "generated_for": "uav-agent-platform-jd-release",
+  "actual_training_dataset": {
+    "dataset_id": "agent_dataset_isolated_v1",
+    "role": "historical_sft_input",
+    "format": "ShareGPT messages with role/content/loss/tool-call fields",
+    "offline_total": 25789,
+    "online_total_excluded_from_sft": 230,
+    "splits": {
+      "train": {
+        "count": 15040,
+        "file": "train.records.jsonl",
+        "bytes": 84372149,
+        "sha256": "3a2d3200dbeaf1c137a7e823c0c1b2c119982268b5d5413caa1cabaf32619fc2",
+        "sources": {
+          "AgentRefine": 4939,
+          "G3": 5488,
+          "G3_online_agent_replay": 939,
+          "MAST": 582,
+          "ToolACE": 3092
+        },
+        "task_types": {
+          "anomaly_detection": 1715,
+          "fault_diagnosis": 1372,
+          "feedback_self_correction": 4939,
+          "metric_calculation": 1715,
+          "requirement_parsing": 343,
+          "scenario_generation": 343,
+          "tool_calling": 3092,
+          "unknown": 939,
+          "workflow_failure_classification": 582
+        },
+        "sample_families": {
+          "multi_agent": 582,
+          "simulation_domain": 5488,
+          "single_agent": 8031,
+          "unknown": 939
+        },
+        "template_families": {
+          "alternating_levels": 1120,
+          "asymmetric_dwell": 1056,
+          "repeated_recovery": 1088,
+          "reverse_levels": 1120,
+          "staircase_return": 1104,
+          "unknown": 9552
+        },
+        "messages_file": "train.messages.jsonl",
+        "messages_bytes": 53411778,
+        "messages_sha256": "6e50823c688a99a5777ccf8a2c8f7969fdb7363c284b275b751547df62f9a0c9"
+      },
+      "validation": {
+        "count": 5311,
+        "file": "validation.records.jsonl",
+        "bytes": 32860933,
+        "sha256": "2b283d5371bbc72344ebb8bf8da9afcd8e3ff0baef59bee73d0cd012fca924a3",
+        "sources": {
+          "AgentRefine": 3213,
+          "G3": 999,
+          "MAST": 33,
+          "ToolACE": 1066
+        },
+        "task_types": {
+          "anomaly_detection": 196,
+          "fault_diagnosis": 292,
+          "feedback_self_correction": 3213,
+          "metric_calculation": 365,
+          "requirement_parsing": 73,
+          "scenario_generation": 73,
+          "tool_calling": 1066,
+          "workflow_failure_classification": 33
+        },
+        "sample_families": {
+          "multi_agent": 33,
+          "simulation_domain": 999,
+          "single_agent": 4279
+        },
+        "template_families": {
+          "alternating_levels": 207,
+          "asymmetric_dwell": 209,
+          "repeated_recovery": 209,
+          "reverse_levels": 165,
+          "staircase_return": 209,
+          "unknown": 4312
+        },
+        "messages_file": "validation.messages.jsonl",
+        "messages_bytes": 21814796,
+        "messages_sha256": "3ba557dd65b43d02f86e6181ffcb8244ca0ff87e2b80013a808eeda9b59b213f"
+      },
+      "test": {
+        "count": 5438,
+        "file": "test.records.jsonl",
+        "bytes": 33639474,
+        "sha256": "22cff4e455848cc13141ccf6a6d937fa14f9a1b683cee46628016fd9f7ba5cc2",
+        "sources": {
+          "AgentRefine": 3149,
+          "G3": 991,
+          "MAST": 181,
+          "ToolACE": 1117
+        },
+        "task_types": {
+          "anomaly_detection": 188,
+          "fault_diagnosis": 292,
+          "feedback_self_correction": 3149,
+          "metric_calculation": 365,
+          "requirement_parsing": 73,
+          "scenario_generation": 73,
+          "tool_calling": 1117,
+          "workflow_failure_classification": 181
+        },
+        "sample_families": {
+          "multi_agent": 181,
+          "simulation_domain": 991,
+          "single_agent": 4266
+        },
+        "template_families": {
+          "alternating_levels": 208,
+          "asymmetric_dwell": 204,
+          "repeated_recovery": 209,
+          "reverse_levels": 166,
+          "staircase_return": 204,
+          "unknown": 4447
+        },
+        "messages_file": "test.messages.jsonl",
+        "messages_bytes": 22593064,
+        "messages_sha256": "e24d279d71052000de9fc5b825c32dd5f62cb9b60f1765416fca378bf93f7629"
+      },
+      "online_validation": {
+        "count": 116,
+        "file": "online_validation.records.jsonl",
+        "bytes": 1051805,
+        "sha256": "8ed1b37c3906dd57d9830d5e6b089205b29a9035dd8859dbb627c2a4aede5bc1",
+        "sources": {
+          "G3_online_agent_replay": 116
+        },
+        "task_types": {
+          "unknown": 116
+        },
+        "sample_families": {
+          "unknown": 116
+        },
+        "template_families": {
+          "unknown": 116
+        },
+        "messages_file": "online_validation.messages.jsonl",
+        "messages_bytes": 795011,
+        "messages_sha256": "d23e621ad76d2734f17531e0603604bb225be5f0027e4efe1b46370606c8a361"
+      },
+      "online_test": {
+        "count": 114,
+        "file": "online_test.records.jsonl",
+        "bytes": 1021444,
+        "sha256": "6aede63a4587b78110587e08d66fa11f47de3aac2d3e0cf823cb633850fca444",
+        "sources": {
+          "G3_online_agent_replay": 114
+        },
+        "task_types": {
+          "unknown": 114
+        },
+        "sample_families": {
+          "unknown": 114
+        },
+        "template_families": {
+          "unknown": 114
+        },
+        "messages_file": "online_test.messages.jsonl",
+        "messages_bytes": 771262,
+        "messages_sha256": "96f67ba5a306b3f6198d1e336ab6d6a52744c1a59a6dad4e0332f113edfb3795"
+      }
+    },
+    "metadata_files": {
+      "dataset_info.json": {
+        "bytes": 1304,
+        "sha256": "bdae6fd5a8bcc4a224067c14e98db776f6934c5ec168fa88951452ce87a4c0d6"
+      },
+      "FILE_MANIFEST.json": {
+        "bytes": 3728,
+        "sha256": "075e1d90352167e98bdda860c853ecf277a71e76871503a3efadc66d90b51e99"
+      },
+      "isolation_report.json": {
+        "bytes": 5118,
+        "sha256": "3c14f568ed2f77545f8af34d0ba146579deca22aa217ec22db7d4f63575f43e2"
+      }
+    },
+    "isolation": {
+      "schema": "uav_scene_isolated_dataset_v1",
+      "seed": 20261008,
+      "input_samples": 26365,
+      "active_counts": {
+        "online_test": 114,
+        "online_validation": 116,
+        "test": 5438,
+        "train": 15040,
+        "validation": 5311
+      },
+      "quarantine_count": 346,
+      "quarantine_by_source_task": {
+        "G3/anomaly_detection": 346
+      },
+      "sample_accounting_passed": true,
+      "online_groups_by_fold": {
+        "test": 24,
+        "train": 192,
+        "validation": 24
+      },
+      "online_rows_by_fold": {
+        "test": 114,
+        "train": 939,
+        "validation": 116
+      },
+      "isolation_checks": {
+        "exact_messages_cross_split_overlap": {
+          "online_test__online_validation": 0,
+          "online_test__test": 0,
+          "online_test__train": 0,
+          "online_test__validation": 0,
+          "online_validation__test": 0,
+          "online_validation__train": 0,
+          "online_validation__validation": 0,
+          "test__train": 0,
+          "test__validation": 0,
+          "train__validation": 0
+        },
+        "online_public_plan_cross_fold_overlap": {
+          "test__train": 0,
+          "test__validation": 0,
+          "train__validation": 0
+        },
+        "physical_episode_cross_fold_overlap": {
+          "test__train": 0,
+          "test__validation": 0,
+          "train__validation": 0
+        },
+        "physical_group_cross_fold_overlap": {
+          "test__train": 0,
+          "test__validation": 0,
+          "train__validation": 0
+        },
+        "sample_id_cross_split_overlap": {
+          "online_test__online_validation": 0,
+          "online_test__test": 0,
+          "online_test__train": 0,
+          "online_test__validation": 0,
+          "online_validation__test": 0,
+          "online_validation__train": 0,
+          "online_validation__validation": 0,
+          "test__train": 0,
+          "test__validation": 0,
+          "train__validation": 0
+        }
+      },
+      "limitations": [
+        "These are historical replay references, not newly executed simulator results.",
+        "Online evaluation requires trusted local public/task.json and public artifacts; reference assistant plans are used only for a leakage audit, never to construct prompts.",
+        "Offline validation and online_validation share the validation fold; offline test and online_test share the test fold. They are separate tasks, not independent scene cohorts.",
+        "Original semantic-review and training-eligibility statuses are preserved; split validation is not semantic approval.",
+        "Historical RAG/code-verification references lack complete evidence in this bundle; original local traces remain necessary for evidence grading.",
+        "Normalized views retain the old Qwen-style tool-call serialization; each of the six model tokenizers/templates and loss masks still requires validation.",
+        "The 180 long-context pending parent records remain excluded, as in the original 4K source.",
+        "Shared generic instructions/tool schemas are expected; isolation is enforced for scene groups, episodes, concrete public plans and complete sample messages."
+      ]
+    },
+    "training_binding": "sft_agent_isolated_v1_train",
+    "source_note": "The current training split is mixed-source. G3 is one source among G3, G3_online_agent_replay, ToolACE, AgentRefine and MAST."
+  },
+  "candidate_synthetic_build": {
+    "dataset_id": "G3_simulation_sft_v2",
+    "status": "candidate_only",
+    "training_eligible": false,
+    "human_approved": 0,
+    "automatic_checks_pass": true,
+    "source_episodes": 2445,
+    "unique_candidates": 7824,
+    "candidate_yield_per_episode": 3.2,
+    "candidate_counts": {
+      "requirement_parsing": 489,
+      "scenario_generation": 489,
+      "metric_calculation": 2445,
+      "anomaly_detection": 2445,
+      "fault_diagnosis": 1956
+    },
+    "by_split": {
+      "train": 6256,
+      "validation": 784,
+      "test": 784
+    },
+    "diagnostic_states": {
+      "unique_within_declared_models": 1934,
+      "ambiguous": 22
+    },
+    "template_families": 5,
+    "diversity_limit": "Five hand-designed sequence families with parameter variants, not hundreds of independent task concepts.",
+    "revision": "v2_public_sensor_profile_in_contract",
+    "candidate_sha256": "599e31c6aed128c496bd72ae5152955d444d4e4cce28ca587df9bd6e627333d0",
+    "yield_report_sha256": "038508607f66b62d982c7957630df808c04ffdb96a82726a1fe159afc2486c4d",
+    "private_files_excluded": true
+  },
+  "publication_policy": {
+    "raw_messages_published": false,
+    "records_published": false,
+    "private_answers_published": false,
+    "reason": "The local bundle contains historical traces, model outputs and third-party source material. Publish metadata and sanitized schema examples only."
+  }
+}

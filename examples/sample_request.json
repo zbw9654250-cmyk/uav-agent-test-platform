@@ -1,0 +1,5 @@
+{
+  "request": "请执行登记的 Rascal 地面升降舵测试并返回公开观测证据。",
+  "scenario_id": "g3_ground_multilevel_v1",
+  "expected_flow": ["validate_test_plan", "run_ground_test", "get_public_observations"]
+}

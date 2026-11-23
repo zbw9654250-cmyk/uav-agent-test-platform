@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "surface-test-workflow-repair"
+version = "0.1.0"
+description = "Constraint-aware multi-agent workflow for fixed-wing surface-test simulation"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools]
+packages = ["agent", "harness", "mcp_layer", "evaluation", "evaluation.ablation_v2"]

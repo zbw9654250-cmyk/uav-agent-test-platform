@@ -1,0 +1,19 @@
+roles:
+  planner:
+    sensitivities: [public]
+    kinds: [test_procedure, workflow, tool_contract]
+  executor:
+    sensitivities: []
+    kinds: []
+  diagnoser:
+    sensitivities: [public]
+    kinds: [observation_schema, metric_definition, diagnostic_limit, tool_contract, workflow]
+  verifier:
+    sensitivities: [public]
+    kinds: [output_schema, observation_schema, metric_definition, privacy_policy, tool_contract, workflow]
+  repairer:
+    sensitivities: [public]
+    kinds: [workflow, tool_contract, observation_schema, metric_definition, diagnostic_limit]
+  evaluator:
+    sensitivities: [public, evaluator_only]
+    kinds: [test_procedure, workflow, tool_contract, observation_schema, metric_definition, diagnostic_limit, output_schema, privacy_policy]

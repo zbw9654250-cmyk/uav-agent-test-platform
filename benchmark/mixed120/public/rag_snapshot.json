@@ -1,0 +1,216 @@
+{
+  "schema": "ablation_frozen_public_rag_v2i",
+  "created_at": 1794117665.3307326,
+  "top_k": 4,
+  "queries": {
+    "planner": "RC2 多阶段地面升降舵测试公开约束",
+    "diagnoser": "故障机理 bias jam saturation travel_gain_loss 斜率 卡滞 边界平台 残差偏移 当前公开诊断特征 判别顺序",
+    "verifier": "故障判据 斜率 残差 边界平台 卡滞 evidence_refs case_primary_fault events 证据充分性"
+  },
+  "roles": {
+    "planner": {
+      "retrieval_ref": "retrieval_2711436222a2b8f8",
+      "status": "ok",
+      "items": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "g3_ground_multilevel_v1#s1_p0",
+          "doc_id": "g3_ground_multilevel_v1",
+          "doc_version": "2.0.0",
+          "title": "Rascal 未解锁 MANUAL 地面升降舵测试",
+          "section": "公开约束",
+          "text": "- `armed` 必须为 `false`。\n- `mode` 必须为 `MANUAL`。\n- `throttle` 必须为 `minimum`。\n- 控制通道为 `RC2`。\n- `encoder_rate_hz` 为 `20`（单位为 Hz）。\n- 计划必须满足上述字段约束，不能由模型自行改写车辆、模式、通道或采样率。\n  在线回放时，`public/task.json` 提供的当前 episode 阶段列表具有最高优先级；\n  下面的六阶段内容只是通用知识库示例，不能替换或覆盖 task.json 的阶段。",
+          "score": 1.0,
+          "lexical_score": 1.0,
+          "bm25_score": 18.587204,
+          "bm25_normalized": 1.0,
+          "vector_score": 0.0,
+          "vector_normalized": 0.0,
+          "source_ref": "rag/structured/scenario_catalog.json"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "g3_ground_multilevel_v1#s0_p0",
+          "doc_id": "g3_ground_multilevel_v1",
+          "doc_version": "2.0.0",
+          "title": "Rascal 未解锁 MANUAL 地面升降舵测试",
+          "section": "公开计划模板",
+          "text": "这是 G3 的公开计划模板：Rascal、未解锁、最低油门、MANUAL 模式、RC2 升降舵跟踪。模板\n约束和阶段用于生成 `public_plan`，不携带任何 episode 的故障标签。正式在线验证中，\nExecutor 使用 `replay_ground_test` 读取已完成 episode 的公开结果；通用仿真模式才使用\n`run_ground_test` 启动登记的仿真。两者都只产生公开观测，不代表真实硬件测量。",
+          "score": 0.90501,
+          "lexical_score": 0.90501,
+          "bm25_score": 16.821597,
+          "bm25_normalized": 0.90501,
+          "vector_score": 0.0,
+          "vector_normalized": 0.0,
+          "source_ref": "rag/structured/scenario_catalog.json"
+        }
+      ],
+      "retrieval_mode": "bm25_fallback",
+      "embedding_status": "model_missing",
+      "warnings": [
+        "vector_index_unavailable"
+      ]
+    },
+    "diagnoser": {
+      "retrieval_ref": "retrieval_686c42c9a2e3a918",
+      "status": "ok",
+      "items": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "g3_fault_diagnostic_criteria#s3_p0",
+          "doc_id": "g3_fault_diagnostic_criteria",
+          "doc_version": "1.0.0",
+          "title": "G3 公开故障判据与特征语义",
+          "section": "判别顺序与歧义规则",
+          "text": "1. 先检查当前前缀是否有足够激励、样本和关键动态字段。\n2. 再比较响应斜率、残差偏移、残差规模、命令变化时的跟随程度和边界持续证据。\n3. bias、jam、saturation、travel_gain_loss必须逐一列出支持证据和反证；不能因为存在残差就默认 bias。\n4. travel_gain_loss与saturation的低斜率线索可能重叠。没有边界平台证据时优先保留增益损失候选；有明确边界持续证据时才提高饱和候选，并可输出二者的 `suspected` 候选集合。\n5. `case_primary_fault`只能在证据最支持的类别中选择；无法唯一判定时使用 `unknown`，并说明缺失或冲突字段。",
+          "score": 1.0,
+          "lexical_score": 1.0,
+          "bm25_score": 45.071447,
+          "bm25_normalized": 1.0,
+          "vector_score": 0.0,
+          "vector_normalized": 0.0,
+          "source_ref": "evaluation/ablation_v2/classification.py; evaluation/ablation_v2/modules.py"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "g3_fault_diagnostic_criteria#s2_p0",
+          "doc_id": "g3_fault_diagnostic_criteria",
+          "doc_version": "1.0.0",
+          "title": "G3 公开故障判据与特征语义",
+          "section": "四类故障的公开物理线索",
+          "text": "- **bias**：命令变化后响应仍大致线性跟随，斜率接近正常范围，但测量角相对命令角存在稳定、持续的残差偏移；应结合 `residual_sign_consistency` 和前后窗口偏移一致性。单次大误差不能单独确认 bias。\n- **jam**：命令发生多次有效变化，而测量响应长期不随动；支持证据包括较低响应斜率、较高 `flat_when_command_changes`、较高 `non_follow_command_change_fraction` 或较长 `deadzone_duration_max_s`。局部不随动区间比全前缀平均值更有判别力。若没有有效命令变化，不能确认 jam。\n- **travel_gain_loss**：在多个有效命令变化点上响应斜率持续低于正常，且没有充分的边界平台或截断证据；残差可以存在，但不能只凭斜率一个字段确认。\n- **saturation**：命令继续变化时响应在边界附近形成平台、截断或持续边界接触；需要边界接触/平台的时间证据。残差规模或平坦响应比例可以作为候选生成线索，但不能单独确认 saturation；单纯低斜率可能与 travel_gain_loss 重叠。",
+          "score": 0.689479,
+          "lexical_score": 0.689479,
+          "bm25_score": 31.0758,
+          "bm25_normalized": 0.689479,
+          "vector_score": 0.0,
+          "vector_normalized": 0.0,
+          "source_ref": "evaluation/ablation_v2/classification.py; evaluation/ablation_v2/modules.py"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "g3_public_observation_schema#s2_p0",
+          "doc_id": "g3_public_observation_schema",
+          "doc_version": "2.1.0",
+          "title": "G3 公开观测摘要字段",
+          "section": "公开诊断特征",
+          "text": "`diagnostic_features` 只能由公开采样派生，允许包含 `post_slope`、`post_correlation`、\n`post_residual_rmse`、`post_mean_error`、`flat_when_command_changes`、\n`top5_repetition_fraction` 和 `max_repetition_fraction`。这些是筛查特征，不是隐藏标签、\n真值或硬件状态；缺失特征时 Diagnoser 应降低结论确定性。",
+          "score": 0.403818,
+          "lexical_score": 0.403818,
+          "bm25_score": 18.200662,
+          "bm25_normalized": 0.403818,
+          "vector_score": 0.0,
+          "vector_normalized": 0.0,
+          "source_ref": "scripts/run_online_validation.py"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "g3_metric_definitions#s2_p0",
+          "doc_id": "g3_metric_definitions",
+          "doc_version": "2.0.0",
+          "title": "G3 跟踪指标定义",
+          "section": "解读限制",
+          "text": "指标只能支持当前公开观测窗口内的跟踪表现描述。小误差不能证明真实硬件无故障，大误差或\n单个诊断特征也不能单独确定故障类别；Diagnoser 必须给出候选、证据引用和不确定性。",
+          "score": 0.401908,
+          "lexical_score": 0.401908,
+          "bm25_score": 18.11457,
+          "bm25_normalized": 0.401908,
+          "vector_score": 0.0,
+          "vector_normalized": 0.0,
+          "source_ref": "scripts/run_online_validation.py"
+        }
+      ],
+      "retrieval_mode": "bm25_fallback",
+      "embedding_status": "model_missing",
+      "warnings": [
+        "vector_index_unavailable"
+      ]
+    },
+    "verifier": {
+      "retrieval_ref": "retrieval_d68ec7bfeab223f9",
+      "status": "ok",
+      "items": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "g3_fault_diagnostic_criteria#s3_p0",
+          "doc_id": "g3_fault_diagnostic_criteria",
+          "doc_version": "1.0.0",
+          "title": "G3 公开故障判据与特征语义",
+          "section": "判别顺序与歧义规则",
+          "text": "1. 先检查当前前缀是否有足够激励、样本和关键动态字段。\n2. 再比较响应斜率、残差偏移、残差规模、命令变化时的跟随程度和边界持续证据。\n3. bias、jam、saturation、travel_gain_loss必须逐一列出支持证据和反证；不能因为存在残差就默认 bias。\n4. travel_gain_loss与saturation的低斜率线索可能重叠。没有边界平台证据时优先保留增益损失候选；有明确边界持续证据时才提高饱和候选，并可输出二者的 `suspected` 候选集合。\n5. `case_primary_fault`只能在证据最支持的类别中选择；无法唯一判定时使用 `unknown`，并说明缺失或冲突字段。",
+          "score": 1.0,
+          "lexical_score": 1.0,
+          "bm25_score": 17.087571,
+          "bm25_normalized": 1.0,
+          "vector_score": 0.0,
+          "vector_normalized": 0.0,
+          "source_ref": "evaluation/ablation_v2/classification.py; evaluation/ablation_v2/modules.py"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "g3_fault_diagnostic_criteria#s2_p0",
+          "doc_id": "g3_fault_diagnostic_criteria",
+          "doc_version": "1.0.0",
+          "title": "G3 公开故障判据与特征语义",
+          "section": "四类故障的公开物理线索",
+          "text": "- **bias**：命令变化后响应仍大致线性跟随，斜率接近正常范围，但测量角相对命令角存在稳定、持续的残差偏移；应结合 `residual_sign_consistency` 和前后窗口偏移一致性。单次大误差不能单独确认 bias。\n- **jam**：命令发生多次有效变化，而测量响应长期不随动；支持证据包括较低响应斜率、较高 `flat_when_command_changes`、较高 `non_follow_command_change_fraction` 或较长 `deadzone_duration_max_s`。局部不随动区间比全前缀平均值更有判别力。若没有有效命令变化，不能确认 jam。\n- **travel_gain_loss**：在多个有效命令变化点上响应斜率持续低于正常，且没有充分的边界平台或截断证据；残差可以存在，但不能只凭斜率一个字段确认。\n- **saturation**：命令继续变化时响应在边界附近形成平台、截断或持续边界接触；需要边界接触/平台的时间证据。残差规模或平坦响应比例可以作为候选生成线索，但不能单独确认 saturation；单纯低斜率可能与 travel_gain_loss 重叠。",
+          "score": 0.997791,
+          "lexical_score": 0.997791,
+          "bm25_score": 17.049816,
+          "bm25_normalized": 0.997791,
+          "vector_score": 0.0,
+          "vector_normalized": 0.0,
+          "source_ref": "evaluation/ablation_v2/classification.py; evaluation/ablation_v2/modules.py"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "g3_fault_diagnostic_criteria#s1_p0",
+          "doc_id": "g3_fault_diagnostic_criteria",
+          "doc_version": "1.0.0",
+          "title": "G3 公开故障判据与特征语义",
+          "section": "字段语义",
+          "text": "- `post_slope` / `response_slope`：测量角对命令角的拟合响应斜率。接近1表示响应幅值大致跟随，明显低于1表示响应幅值被压缩；它不是故障标签。\n- `post_intercept_rad` / `response_intercept_rad`：拟合截距，描述固定偏移线索。\n- `post_mean_error` / `bias_offset_rad`：测量角减命令角的平均偏差，描述稳定残差偏移线索。\n- `post_residual_rmse` / `residual_rms_rad`：相对拟合响应的残差规模；必须结合斜率、相关性和激励一起解释。\n- `flat_when_command_changes`：命令发生变化时测量值近似不变的比例；高值支持“响应不随动”线索。\n- `boundary_contact_fraction`、`boundary_dwell_max_s`：测量响应接近自身观测边界的比例和最长持续时间；它们是边界平台线索，不等于饱和标签。\n- `low_excitation`、`quality_flags`：证据质量标志。激励不足或关键动态字段缺失时，不能确认故障。\n- `non_follow_command_change_fraction`、`deadzone_duration_max_s`：命令变化后响应不随动的比例和最长连续持续时间；应优先使用局部窗口，而不是只看全前缀平均值。\n- `command_response_ratio_median`：有效命令变化对应的响应变化比例，用于描述跟随程度，不是故障标签。\n- `residual_sign_consistency`、`residual_mean_shift_rad`：残差符号稳定性和前后半段偏移变化，用于判断偏置是否持续。\n- `boundary_command_aligned_fraction`、`local_windows`：边界接触是否与命令极值同时出现，以及各局部窗口的动态证据。观测自身的最小/最大值不能自动当作物理执行器限幅。\n- `public_screening`：基于公开特征的确定性候选筛查卡，包含候选、支持证据和不确定性。它不是 truth、confirmed 标签或最终诊断；Diagnoser必须结合原始特征和局部窗口复核。",
+          "score": 0.649071,
+          "lexical_score": 0.649071,
+          "bm25_score": 11.091046,
+          "bm25_normalized": 0.649071,
+          "vector_score": 0.0,
+          "vector_normalized": 0.0,
+          "source_ref": "evaluation/ablation_v2/classification.py; evaluation/ablation_v2/modules.py"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "multi_agent_roles#s3_p0",
+          "doc_id": "multi_agent_roles",
+          "doc_version": "2.1.0",
+          "title": "UAV Agent 多角色职责边界",
+          "section": "Diagnoser",
+          "text": "先用对应模式的公开观测工具取得结构化观测，再调用对应的诊断工具。当前 v2 正式回放的诊断\n工具只返回公开统计证据，不返回固定故障标签。Diagnoser 的最终JSON必须包含\n`case_primary_fault`、`job_ref`、`observation_ref`、`evidence_refs` 和 `events`；每个事件必须\n包含 `event_id`、`primary_fault`、`candidate_faults`、`decision`、`state`、`start_s`、`end_s`\n和 `evidence_refs`。`normal`只能用于 `case_primary_fault`，不能作为事件故障类型。候选故障名\n只是公开指标筛查枚举，不是当前 episode 的标签。Diagnoser 不得访问或推断 truth。",
+          "score": 0.575882,
+          "lexical_score": 0.575882,
+          "bm25_score": 9.840419,
+          "bm25_normalized": 0.575882,
+          "vector_score": 0.0,
+          "vector_normalized": 0.0,
+          "source_ref": "evaluation/ablation_v2/runner.py; evaluation/ablation_v2/modules.py"
+        }
+      ],
+      "retrieval_mode": "bm25_fallback",
+      "embedding_status": "model_missing",
+      "warnings": [
+        "vector_index_unavailable"
+      ]
+    }
+  },
+  "test_artifacts_added": false,
+  "document_audit": "RAG_DIAGNOSTIC_CRITERIA_AUDIT_20261108",
+  "protocol_alignment": "case_primary_fault/events v2.1 + public diagnostic criteria v1.0",
+  "dense_backend_available": false,
+  "dense_backend_note": "Qdrant unavailable; snapshot explicitly records BM25 fallback",
+  "change_log": [
+    "Added public g3_fault_diagnostic_criteria v1.0.",
+    "Retained mechanism, feature semantics, decision order and ambiguity rules in Diagnoser/Verifier retrieval.",
+    "Expanded role ACL to diagnostic_criteria.",
+    "No private truth, future observations or case-specific labels included."
+  ]
+}

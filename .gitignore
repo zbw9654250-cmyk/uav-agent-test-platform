@@ -1,0 +1,28 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+runs/
+outputs/
+models/
+data/
+datasets/
+qdrant_storage/
+*.bin
+*.DAT
+*.tlog
+*.log
+*.sqlite*
+simulation/uav-simulation/wsl/
+rag/index/
+rag/indexes/
+rag/chunks/
+rag/normalized/
+rag/structured/
+
+# The checked-in demo scenario is the only public scenario. Other copied
+# working files are ignored from a release commit.
+simulation/uav-simulation/workflows/scenarios/*.scenario.json
+!simulation/uav-simulation/workflows/scenarios/normal.scenario.json
+simulation/uav-simulation/workflows/frozen_source/test_g3.py

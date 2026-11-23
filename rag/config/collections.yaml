@@ -1,0 +1,8 @@
+public:
+  name: uav_rag_public_v1
+  sensitivity: public
+  source_root: sources/public
+restricted:
+  name: uav_rag_restricted_v1
+  sensitivity: evaluator_only
+  source_root: sources/restricted

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "G0_ground_elevator_steps_v1",
+  "family_id": "rascal_ground_elevator_steps_v1",
+  "split": "pilot_only",
+  "description": "Disarmed MANUAL elevator input/output acquisition with no injected faults.",
+  "instance": 1,
+  "speedup": 1,
+  "home": [-35.363261, 149.165230, 584, 353],
+  "minimum_boot_time_s": 30,
+  "ready_timeout_wall_s": 100,
+  "episode_timeout_wall_s": 180,
+  "mavlink_requested_rate_hz": 10,
+  "jsbsim_output_rate_hz": 50,
+  "phases": [
+    {"name": "neutral_before", "duration_sim_s": 5, "rc2_pwm_us": 1500},
+    {"name": "low", "duration_sim_s": 5, "rc2_pwm_us": 1350},
+    {"name": "neutral_between", "duration_sim_s": 5, "rc2_pwm_us": 1500},
+    {"name": "high", "duration_sim_s": 5, "rc2_pwm_us": 1650},
+    {"name": "neutral_after", "duration_sim_s": 5, "rc2_pwm_us": 1500}
+  ],
+  "physical_fault": null,
+  "workflow_fault": null,
+  "truth_access": "evaluator_only_in_future_agent_benchmark",
+  "rng_status": "No randomized scenario fields. Simulator RNG seeds are not controlled by this pilot; do not claim bitwise reproducibility.",
+  "acceptance": {
+    "minimum_steady_servo_samples_per_phase": 15,
+    "minimum_pwm_span_us": 100,
+    "neutral_return_tolerance_us": 10,
+    "minimum_truth_angle_span_rad": 0.05,
+    "surface_mapping_tolerance_rad": 0.000001,
+    "maximum_clock_edge_residual_s": 0.15,
+    "minimum_truth_rate_hz": 45,
+    "maximum_truth_gap_s": 0.1
+  }
+}

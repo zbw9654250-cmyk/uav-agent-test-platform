@@ -1,0 +1,47 @@
+chunk_required:
+  - chunk_id
+  - doc_id
+  - doc_version
+  - section
+  - text
+  - kind
+  - sensitivity
+  - allowed_roles
+  - source_ref
+  - content_sha256
+response_required:
+  - retrieval_ref
+  - status
+  - items
+
+public_observation_required:
+  - observation_ref
+  - job_ref
+  - units
+  - sample_count
+  - time_range_s
+  - metrics
+  - sampled_observations
+  - diagnostic_features
+  - privacy
+
+public_metric_keys:
+  - samples
+  - tracking_rmse_rad
+  - tracking_mae_rad
+  - max_abs_tracking_error_rad
+  - measured_angle_span_rad
+
+structured_diagnosis_required:
+  - primary_fault
+  - candidate_faults
+  - observation_ref
+  - evidence_refs
+  - uncertainty
+
+structured_verifier_required:
+  - valid
+  - observation_ref
+  - job_ref
+  - field_checks
+  - evidence_consistency

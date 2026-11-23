@@ -1,0 +1,17 @@
+{
+  "observation_ref": "obs_demo_001",
+  "job_ref": "job_demo_001",
+  "units": {"time": "s", "angle": "rad"},
+  "sample_count": 5,
+  "time_range_s": [0.0, 4.0],
+  "command_range_rad": [-0.08, 0.08],
+  "measured_range_rad": [-0.079, 0.079],
+  "metrics": {
+    "samples": 5,
+    "tracking_rmse_rad": 0.001,
+    "tracking_mae_rad": 0.0008,
+    "max_abs_tracking_error_rad": 0.002,
+    "measured_angle_span_rad": 0.158
+  },
+  "privacy": "public observations only; no fault label, truth, private path, or raw stdout"
+}

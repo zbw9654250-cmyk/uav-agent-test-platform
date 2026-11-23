@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "g3_ground_multilevel_v1",
+  "family_id": "asymmetric_dwell",
+  "split": "train",
+  "description": "Multi-level ground elevator acquisition, not airborne or Agent evaluation.",
+  "instance": 1,
+  "speedup": 1,
+  "home": [
+    -35.363261,
+    149.16523,
+    584,
+    353
+  ],
+  "minimum_boot_time_s": 30,
+  "ready_timeout_wall_s": 100,
+  "episode_timeout_wall_s": 180,
+  "mavlink_requested_rate_hz": 10,
+  "jsbsim_output_rate_hz": 50,
+  "phases": [
+    {
+      "name": "neutral_before",
+      "rc2_pwm_us": 1500,
+      "duration_sim_s": 4.0
+    },
+    {
+      "name": "step_01",
+      "rc2_pwm_us": 1380,
+      "duration_sim_s": 4.0
+    },
+    {
+      "name": "step_02",
+      "rc2_pwm_us": 1535,
+      "duration_sim_s": 3.4
+    },
+    {
+      "name": "step_03",
+      "rc2_pwm_us": 1465,
+      "duration_sim_s": 4.0
+    },
+    {
+      "name": "step_04",
+      "rc2_pwm_us": 1620,
+      "duration_sim_s": 3.4
+    },
+    {
+      "name": "step_05",
+      "rc2_pwm_us": 1380,
+      "duration_sim_s": 4.0
+    },
+    {
+      "name": "step_06",
+      "rc2_pwm_us": 1535,
+      "duration_sim_s": 3.4
+    },
+    {
+      "name": "neutral_after",
+      "rc2_pwm_us": 1500,
+      "duration_sim_s": 4.0
+    }
+  ],
+  "physical_fault": null,
+  "workflow_fault": null,
+  "truth_access": "evaluator_only_in_future_agent_benchmark",
+  "rng_status": "Recipe/encoder seeds fixed; SITL internal RNG not fully controlled.",
+  "acceptance": {
+    "minimum_steady_servo_samples_per_phase": 15,
+    "minimum_pwm_span_us": 100,
+    "neutral_return_tolerance_us": 10,
+    "minimum_truth_angle_span_rad": 0.05,
+    "surface_mapping_tolerance_rad": 1E-06,
+    "maximum_clock_edge_residual_s": 0.15,
+    "minimum_truth_rate_hz": 45,
+    "maximum_truth_gap_s": 0.1
+  },
+  "dataset_schema": "g3_ground_multilevel_v1",
+  "fault_model_version": "rascal_ground_faults_v1",
+  "recipe_cell": [
+    0,
+    0,
+    1,
+    0
+  ],
+  "group_id": "public-demo-group",
+  "sample_id": "00000000-0000-4000-8000-000000000001",
+  "test_epoch_ap_s": 40.0,
+  "sensor_profile": {
+    "name": "synthetic_encoder_v1",
+    "rate_hz": 20,
+    "noise_std_rad": 0.001,
+    "latency_s": 0
+  },
+  "sensor_seed": 1
+}

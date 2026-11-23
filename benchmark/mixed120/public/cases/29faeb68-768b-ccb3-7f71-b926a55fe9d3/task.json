@@ -1,0 +1,65 @@
+{
+  "schema": "g3_ground_multilevel_v1",
+  "sample_id": "29faeb68-768b-ccb3-7f71-b926a55fe9d3",
+  "vehicle": "Rascal",
+  "test_type": "ground_disarmed_elevator",
+  "instruction": "按给定多阶段序列执行未解锁 MANUAL 地面升降舵测试，保持最低油门，计算跟踪指标，检测异常并说明诊断证据与局限。",
+  "phases": [
+    {
+      "name": "neutral_before",
+      "rc2_pwm_us": 1500,
+      "duration_sim_s": 4.0
+    },
+    {
+      "name": "step_01",
+      "rc2_pwm_us": 1425,
+      "duration_sim_s": 3.0
+    },
+    {
+      "name": "step_02",
+      "rc2_pwm_us": 1575,
+      "duration_sim_s": 4.4
+    },
+    {
+      "name": "step_03",
+      "rc2_pwm_us": 1372,
+      "duration_sim_s": 3.0
+    },
+    {
+      "name": "step_04",
+      "rc2_pwm_us": 1628,
+      "duration_sim_s": 4.4
+    },
+    {
+      "name": "step_05",
+      "rc2_pwm_us": 1425,
+      "duration_sim_s": 3.0
+    },
+    {
+      "name": "step_06",
+      "rc2_pwm_us": 1575,
+      "duration_sim_s": 4.4
+    },
+    {
+      "name": "neutral_after",
+      "rc2_pwm_us": 1500,
+      "duration_sim_s": 4.0
+    }
+  ],
+  "observation_profile": {
+    "name": "synthetic_encoder_v1",
+    "rate_hz": 20,
+    "noise_std_rad": 0.001,
+    "latency_s": 0
+  },
+  "units": {
+    "sim_time_s": "s",
+    "commanded_elevator_rad": "rad",
+    "measured_elevator_rad": "rad"
+  },
+  "mechanical_bounds_rad": [
+    -0.35,
+    0.3
+  ],
+  "note": "Simulated encoder only. AP PWM and JSBSim timestamps are separate clocks."
+}
