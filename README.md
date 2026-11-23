@@ -1,5 +1,7 @@
 # UAV Agent Test Platform
 
+[English](README.en.md)
+
 一个面向固定翼地面舵面测试的可审计多智能体平台。系统把自然语言测试请求交给多个角色处理，并用结构化引用连接规划、执行、诊断、核验和恢复。
 
 [打开在线演示](https://zbw9654250-cmyk.github.io/uav-agent-test-platform/) · [查看 Hugging Face 数据集和模型](#公开数据与模型)
