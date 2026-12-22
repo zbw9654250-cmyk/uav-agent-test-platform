@@ -24,9 +24,9 @@ The aggregate result in the repository is [aggregate_summary.json](../benchmark/
 
 The following figures summarize separate research runs. The public aggregate above covers only the frozen evaluation. It cannot reproduce these figures. Per-case labels and run logs remain with the evaluator.
 
-### Model selection on 116 replay tasks
+### Model selection on 116 online simulation tasks
 
-The [SFT split](../sft/README.md) contains 25,789 examples grouped by task. The replay validation suite uses a different unit of evaluation: a complete task. The six-model study compared the base and three adapter checkpoints for each model. For GLM-4-32B the selected adapter was the step-5,500 checkpoint.
+The [SFT split](../sft/README.md) contains 25,789 examples grouped by task. The online suite scores complete tasks. The dataset stores historical references for held-out tasks. The GLM selection runs below include live simulation completion and trajectory checks. Reading a stored trace alone cannot reproduce those runs. The six-model study compared the base and three adapter checkpoints for each model. For GLM-4-32B the selected adapter was the step-5,500 checkpoint.
 
 | GLM-4-32B | Strict successes | Mean score across five roles | Diagnosis macro F1 |
 | --- | ---: | ---: | ---: |

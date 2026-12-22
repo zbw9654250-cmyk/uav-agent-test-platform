@@ -6,8 +6,8 @@ An auditable multi-agent platform for fixed-wing ground control-surface tests. A
 
 ## Research questions and results
 
-- **Tool use.** The 25,789 ShareGPT examples cover request parsing, scenario generation, metrics, anomaly detection, diagnosis and tool calls. Grouping by task yielded 15,040 training, 5,311 validation and 5,438 test examples.
-- **Model adaptation.** The study compared QLoRA adapters across six base models. On a separate 116-task replay validation set, GLM-4-32B improved from 68.97% to 94.83% strict success and from 93.32% to 98.95% mean role score. These runs informed checkpoint selection.
+- **Tool use.** The [25,789 ShareGPT examples](sft/README.md) cover request parsing, scenario generation, metrics, anomaly detection, diagnosis and tool calls. Grouping by task yielded 15,040 training, 5,311 validation and 5,438 test examples.
+- **Model adaptation.** The study compared QLoRA adapters across six base models. On a separate 116-task online simulation validation set, GLM-4-32B improved from 68.97% to 94.83% strict success and from 93.32% to 98.95% mean role score. These runs informed checkpoint selection.
 - **Longer tasks.** Window summaries and structured handoffs carry fault candidates, time ranges, supporting observations, counterevidence and constraints. A later Mixed120 configuration achieved 70/120 strict successes, 61.17% diagnosis macro F1, 77.81% event micro F1 and 74.17% multi-fault recall.
 
 See the [evaluation protocols](docs/benchmark.md) for the distinction between these research summaries and the frozen results shipped with the public benchmark. Full scoring requires separate evaluator records.
