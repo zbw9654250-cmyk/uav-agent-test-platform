@@ -42,7 +42,7 @@ The lexical path supports term retrieval. With a vector index, the system can co
 
 ### MCP tool boundaries
 
-The MCP registry assigns tools to roles and checks arguments, state, and public-data boundaries. Tools work through local calls or Streamable HTTP.
+The [role runner](agent/multi_agent.py) filters the tools available to each role and checks names before dispatch. The [local registry](mcp_layer/registry.py) routes requests to handlers that validate arguments and task state. The [MCP server](mcp_layer/server.py) exposes a subset of these tools. Call that subset locally or over [Streamable HTTP](docs/streamable-http.md).
 
 ### Harness engineering
 

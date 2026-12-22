@@ -18,7 +18,7 @@ query -> route -> hybrid retrieve -> grade evidence
                          bounded retry
 ```
 
-底层 `HybridRetriever` 没有被替换。它仍然执行 BGE-M3 向量召回和 BM25 召回，并按 `dense_weight` 和 `sparse_weight` 融合分数。模型或 Qdrant 不可用时，响应会标记 `bm25_fallback`，不会伪装成 dense 检索。
+底层 `HybridRetriever` 没有被替换。它仍然执行 BGE-M3 向量召回和 BM25 召回，并按 `dense_weight` 和 `sparse_weight` 融合分数。[混合检索器](../rag/gateway/retriever.py) 对两路分数分别截去负值，再各自除以该路最大正分。默认融合权重为向量 0.65、BM25 0.35。若向量路未返回可用候选，直接使用归一化的 BM25 分数。此时如有命中，单轮接口返回 `bm25_fallback`，Agentic 接口返回 `agentic_hybrid_bm25_fallback`。
 
 ## Agentic 节点
 
@@ -34,7 +34,7 @@ query -> route -> hybrid retrieve -> grade evidence
 POST /v1/agentic-retrieve
 ```
 
-请求字段与 `/v1/retrieve` 兼容，并支持 `max_attempts`。Agent 客户端默认使用 Agentic RAG。设置 `UAV_RAG_MODE=legacy` 可以回到原始单轮混合检索接口。
+请求字段与 `/v1/retrieve` 兼容。直接调用 Agentic 网关时，`max_attempts` 表示允许改写的次数，限制在 0 至 3 次。默认值 2 对应首次检索加两次改写，响应的 `agentic.max_attempts` 因此是 3。[Agent 客户端](../agent/rag_client.py) 默认先请求 Agentic 接口，收到 HTTP 404 时尝试单轮接口。设置 `UAV_RAG_MODE=legacy` 可直接请求单轮接口。
 
 ## 公开响应
 
@@ -49,4 +49,4 @@ trace 只记录节点、状态、查询历史和证据数量，不记录模型�
 
 ## 当前边界
 
-当前证据评分是确定性的规则评分，不是 LLM-as-a-Judge。它已经具备 Agentic RAG 的路由、反思、改写和重试结构。后续如果有稳定的本地模型服务，可以只替换 `grade_evidence` 和 `rewrite_query`，不需要改动底层混合检索或 MCP 工具边界。
+[证据评分](../rag/gateway/agentic.py) 使用确定性规则。有候选且查询词覆盖率或最高分达到 0.20 即通过。默认按各路最大值归一化，因此只要任一路有正分，其最佳候选的融合分至少为 0.35。此时即使覆盖率低，也容易首轮通过。判断改写是否真的发生，应检查 `agentic.query_history` 和 `agentic.trace`。命中分数不能单独证明证据足以回答问题。

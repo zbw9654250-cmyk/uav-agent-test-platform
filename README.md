@@ -46,7 +46,7 @@ Executor 执行已批准的地面仿真任务
 
 ### MCP 工具边界
 
-MCP registry 为每个角色登记可用工具，并检查参数、状态和公开数据边界。工具既支持本地调用，也支持 Streamable HTTP。
+[多角色入口](agent/multi_agent.py) 按角色筛选工具，派发前再次检查工具名。[本地注册表](mcp_layer/registry.py) 把请求交给对应的工具函数，由函数检查参数和运行状态。[MCP Server](mcp_layer/server.py) 通过装饰器公开其中一部分工具。这些工具既可在进程内调用，也可通过 [Streamable HTTP](docs/streamable-http.md) 调用。
 
 ### Harness Engineering
 
