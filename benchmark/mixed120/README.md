@@ -65,7 +65,19 @@ This section describes the frozen public evaluation. The [evaluation guide](../.
 
 The frozen evaluation contains 960 records. It covers eight ablation arms with 120 records per arm. The public aggregate summary reports schema validity, completed runs, public reference checks, strict success, single-fault classification, and multi-fault event metrics.
 
-The released aggregate result has valid schemas and references for all 960 records. The best single-fault accuracy in the recorded arms is 0.65. The multi-fault event F1 is 0 for every recorded arm, so the current project does not claim successful multi-fault diagnosis.
+The released aggregate result has valid schemas and references for all 960 records. The best single-fault accuracy in the recorded arms is 0.65. Multi-fault event F1 is 0 for every arm in this frozen run. The workflow completed, but these arms did not recover multi-fault events.
+
+### Reading the later results
+
+The windowed V5R Safe study used a different diagnosis pipeline. Its B0_AB configuration recorded the following counts. These figures are research summaries and are outside the frozen aggregate.
+
+| Metric | Unit | Count |
+| --- | --- | ---: |
+| Strict task success | Complete cases | 70 of 120 |
+| Event micro F1 | Pooled events across all cases | 128 matches, 33 false positives, 40 misses (77.81% F1) |
+| Multi-fault recall | Events in 60 multi-fault cases | 89 of 120 (74.17%) |
+
+The two denominators of 120 refer to different things: the number of tasks in the whole set and the number of events in the multi-fault subset.
 
 ## Data boundary
 
