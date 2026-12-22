@@ -43,7 +43,7 @@ The later V5R Safe study summarized observations by time window and passed candi
 | --- | ---: | ---: | ---: | ---: |
 | Combined windows and handoffs (B0_AB) | 70/120 | 61.17% | 77.81% | 74.17% |
 
-Strict success counts complete cases. Event scores pool detections across the multi-fault cases. Prompt differences limit attribution to an individual component. A controlled comparison should keep prompts, tool budgets and candidate generation fixed.
+Strict success counts complete cases. Diagnosis macro F1 averages the per-class F1 scores for the primary case label. Event micro F1 pools detections over **all 120 cases**. There were 128 matches, 33 false positives and 40 missed events, giving 256 / (256 + 33 + 40) = 77.81%. Multi-fault recall uses **only the 60 multi-fault cases**, with 89 of 120 true events detected (74.17%). Prompt differences limit attribution to an individual component. A controlled comparison should keep prompts, tool budgets and candidate generation fixed.
 
 ## Commands
 
