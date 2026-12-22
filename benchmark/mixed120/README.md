@@ -8,7 +8,7 @@ The benchmark has 120 cases.
 
 | Group | Cases | Details |
 | --- | ---: | --- |
-| Single fault | 60 | 12 normal, 12 bias, 12 jam, 12 saturation, and 12 travel gain loss |
+| Normal and single fault | 60 | 12 normal, 12 bias, 12 jam, 12 saturation, and 12 travel gain loss |
 | Multiple faults | 60 | 20 sequential distinct cases, 20 repeated-fault cases, and 20 simultaneous two-fault cases |
 
 Each case has a JSON test plan and a CSV observation file. The two input conditions use the same frozen public RAG snapshot.
@@ -60,6 +60,8 @@ python scripts/prepare_mixed120.py \
 The script copies only `task.json`, `observations.csv`, and the public RAG snapshot. It never copies the evaluator truth directory.
 
 ## Evaluation record
+
+This section describes the frozen public evaluation. The [evaluation guide](../../docs/benchmark.md) separately reports a later windowed diagnosis study on Mixed120.
 
 The frozen evaluation contains 960 records. It covers eight ablation arms with 120 records per arm. The public aggregate summary reports schema validity, completed runs, public reference checks, strict success, single-fault classification, and multi-fault event metrics.
 

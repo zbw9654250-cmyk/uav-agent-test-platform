@@ -4,7 +4,7 @@ The repository publishes the public part of the Mixed120 benchmark. The benchmar
 
 ## Dataset split
 
-Mixed120 has 120 cases. The single-fault group has 60 cases, with 12 cases for each of five labels. The multiple-fault group has 60 cases, split into sequential distinct faults, repeated faults, and simultaneous two-fault cases.
+Mixed120 has 120 cases. The historical single-fault split includes 12 normal controls and 48 single-fault cases (12 each for bias, jam, saturation and travel gain loss). The multiple-fault group has 60 cases, split into sequential distinct faults, repeated faults, and simultaneous two-fault cases.
 
 The public package includes task JSON files and observation CSV files. The manifest records relative paths and SHA-256 hashes. Truth labels, truth event intervals, and evaluator-only run records stay outside the repository.
 
@@ -14,11 +14,36 @@ The benchmark compares two input conditions. `RAW64_RAG` uses 64 uniformly sampl
 
 The recorded ablation contains eight arms and 960 records. The evaluator checks report schema, public references, terminal workflow state, tool budget, strict replay success, single-fault classification, and multiple-fault event detection.
 
-## Current result
+## Frozen public evaluation
 
-All 960 records passed completion, schema, report, and public reference checks. The highest recorded single-fault accuracy is 0.65. Multiple-fault event F1 is 0 for every recorded arm. The project therefore reports the benchmark and workflow as complete, while multiple-fault diagnosis remains an open engineering problem.
+All 960 records passed completion, schema, report, and public reference checks. The highest recorded single-fault accuracy is 0.65. Multiple-fault event F1 is 0 for every recorded arm. Completion and schema checks measure workflow integrity. They do not establish correct fault localization.
 
 The aggregate result in the repository is [aggregate_summary.json](../benchmark/mixed120/results/aggregate_summary.json). It contains no per-case truth or model output.
+
+## Research evaluations
+
+The following figures summarize separate research runs. The public aggregate above covers only the frozen evaluation. It cannot reproduce these figures. Per-case labels and run logs remain with the evaluator.
+
+### Model selection on 116 replay tasks
+
+The [SFT split](../sft/README.md) contains 25,789 examples grouped by task. The replay validation suite uses a different unit of evaluation: a complete task. The six-model study compared the base and three adapter checkpoints for each model. For GLM-4-32B the selected adapter was the step-5,500 checkpoint.
+
+| GLM-4-32B | Strict successes | Mean score across five roles | Diagnosis macro F1 |
+| --- | ---: | ---: | ---: |
+| Base | 80/116 (68.97%) | 93.32% | 94.77% |
+| QLoRA | 110/116 (94.83%) | 98.95% | 94.77% |
+
+A task can fail verification with a correct diagnosis. The unchanged diagnosis score limits the conclusion to workflow improvement on the selection set. In a separate orchestration comparison, the staged Qwen3-4B workflow also reached 110/116 strict successes and a composite precision score of 97.26%. The composite score has a different definition from the five-role mean.
+
+### Windowed diagnosis on Mixed120
+
+The later V5R Safe study summarized observations by time window and passed candidates, evidence, counterevidence and constraints between stages. It used different inputs and prompts from the frozen RAW64/T2 study.
+
+| Configuration | Strict successes | Diagnosis macro F1 | Event micro F1 | Multi-fault recall |
+| --- | ---: | ---: | ---: | ---: |
+| Combined windows and handoffs (B0_AB) | 70/120 | 61.17% | 77.81% | 74.17% |
+
+Strict success counts complete cases. Event scores pool detections across the multi-fault cases. Prompt differences limit attribution to an individual component. A controlled comparison should keep prompts, tool budgets and candidate generation fixed.
 
 ## Commands
 

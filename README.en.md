@@ -4,20 +4,26 @@ An auditable multi-agent platform for fixed-wing ground control-surface tests. A
 
 [Open the online demo](https://zbw9654250-cmyk.github.io/uav-agent-test-platform/index.en.html) · [中文说明](README.md)
 
+## Research questions and results
+
+- **Tool use.** The 25,789 ShareGPT examples cover request parsing, scenario generation, metrics, anomaly detection, diagnosis and tool calls. Grouping by task yielded 15,040 training, 5,311 validation and 5,438 test examples.
+- **Model adaptation.** The study compared QLoRA adapters across six base models. On a separate 116-task replay validation set, GLM-4-32B improved from 68.97% to 94.83% strict success and from 93.32% to 98.95% mean role score. These runs informed checkpoint selection.
+- **Longer tasks.** Window summaries and structured handoffs carry fault candidates, time ranges, supporting observations, counterevidence and constraints. A later Mixed120 configuration achieved 70/120 strict successes, 61.17% diagnosis macro F1, 77.81% event micro F1 and 74.17% multi-fault recall.
+
+See the [evaluation protocols](docs/benchmark.md) for the distinction between these research summaries and the frozen results shipped with the public benchmark. Full scoring requires separate evaluator records.
+
 ## From a request to a report
 
 ```text
 Natural-language request
     ↓
-Planner parses the request and validates a registered public test plan
+Retrieve procedures → Planner validates a registered test plan
     ↓ plan_ref
-Agentic RAG routes the query and returns public procedures, field definitions, and metric rules
-    ↓ evidence_refs
-Executor runs the approved ground-test simulation
+Executor runs the approved ground test
     ↓ job_ref
-Diagnoser reads public observations and forms fault candidates
+Retrieve field definitions → Diagnoser inspects public observations and proposes faults
     ↓ observation_ref / diagnosis_ref
-Verifier checks fields, units, references, and privacy boundaries
+Retrieve verification rules → Verifier reviews the result
     ↓
 Structured decision and analysis report
 ```
@@ -28,11 +34,11 @@ The online demo replays a fixed public mock trace. It shows the request, RAG evi
 
 ### Multi-agent workflow
 
-Planner, Executor, Diagnoser, Verifier, and Repairer keep separate contexts. Handoffs carry `plan_ref`, `job_ref`, `observation_ref`, `diagnosis_ref`, and public summaries. `agent/handoff_protocol.py` checks role edges, field allowlists, and handoff budgets.
+The [LangGraph state graph](agent/langgraph_workflow.py) describes role transitions. The public runner also provides a Python orchestration path. Planner, Executor, Diagnoser and Verifier work in stages. Repairer handles recoverable errors. Handoffs carry `plan_ref`, `job_ref`, `observation_ref`, `diagnosis_ref`, and public summaries. `agent/handoff_protocol.py` checks role edges, field allowlists, and handoff budgets.
 
 ### Agentic RAG
 
-The RAG layer keeps BGE-M3 dense retrieval and BM25 hybrid retrieval. LangGraph adds query routing, role-specific query rewriting, evidence scoring, and bounded retries. Sources are public test procedures, observation fields, metric definitions, tool contracts, and recovery rules.
+The lexical path supports term retrieval. With a vector index, the system can combine BGE-M3 dense retrieval with BM25. LangGraph adds query routing, role-specific query rewriting, evidence scoring, and bounded retries. Sources are public test procedures, observation fields, metric definitions, tool contracts, and recovery rules.
 
 ### MCP tool boundaries
 
@@ -44,7 +50,7 @@ The harness defines task, role, tool, retry, and tool-budget contracts. The eval
 
 ### Controlled simulation and evaluation
 
-The default scenario is an unlocked MANUAL elevator ground test for a Rascal fixed-wing aircraft. The system calculates tracking RMSE, MAE, maximum absolute error, and measured span. Mixed120 contains 60 single-fault simulation tasks and 60 multi-fault simulation tasks. The public package contains task inputs and observations without evaluator truth.
+The default scenario is a disarmed MANUAL elevator ground test for a Rascal fixed-wing aircraft. The system calculates tracking RMSE, MAE, maximum absolute error, and measured span. Mixed120 contains 12 normal cases, 48 single-fault cases and 60 multi-fault cases. The public package contains task inputs and observations without evaluator truth.
 
 ## Quick start
 
@@ -57,7 +63,7 @@ python examples/mock_demo.py
 python scripts/run_langgraph_smoke.py
 ```
 
-`mock_demo.py` does not start a simulator or call an external model. It checks public-plan validation, MCP tool boundaries, and the public observation format.
+`mock_demo.py` does not start a simulator or call an external model. It loads a fixture and validates a public plan. Separate tests cover tool boundaries and observation formats.
 
 Start the local MCP Streamable HTTP service:
 

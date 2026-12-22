@@ -2,24 +2,32 @@
 
 [English](README.en.md)
 
-一个面向固定翼地面舵面测试的可审计多智能体平台。系统把自然语言测试请求交给多个角色处理，并用结构化引用连接规划、执行、诊断、核验和恢复。
+本项目研究**面向无人机飞控测试的多智能体仿真工作流**。以固定翼地面舵面测试为例，系统从自然语言请求生成计划，执行受控测试，读取时序观测，定位故障，再核对结论与引用。每一步都保留可供复查的记录。
 
 [打开在线演示](https://zbw9654250-cmyk.github.io/uav-agent-test-platform/) · [查看 Hugging Face 数据集和模型](#公开数据与模型)
+
+## 研究内容与结果
+
+| 问题 | 方法与结果 |
+| --- | --- |
+| 怎样让模型按规程调用工具？ | 围绕需求解析、场景生成、指标计算、异常检测、故障诊断和工具调用，按任务分组整理 25,789 条 ShareGPT 样本。训练、验证、测试分别为 15,040、5,311、5,438 条。 |
+| 微调能改善哪些环节？ | 对六个底座做 QLoRA 对比。在另设的 116 条在线回放验证任务上，GLM-4-32B 严格成功率从 68.97% 升至 94.83%，五角色平均分从 93.32% 升至 98.95%。该验证集用于选检查点。 |
+| 怎样减少长任务中的信息丢失？ | 将窗口范围、候选故障、支持观测、反证与约束整理成交接记录。后续 Mixed120 研究中，组合配置严格成功 70/120，诊断 Macro-F1 为 61.17%，事件 Micro-F1 为 77.81%，多故障召回率为 74.17%。 |
+
+[评测说明](docs/benchmark.md) 区分了在线回放、仓库随附的冻结基准及后续窗口实验。上表为研究汇总，公开包提供输入和部分冻结统计。完整评测依赖独立保存的真值与运行记录。
 
 ## 一次请求如何完成
 
 ```text
 自然语言请求
     ↓
-Planner 解析请求并校验公开测试计划
+检索测试规程 → Planner 校验登记计划
     ↓ plan_ref
-Agentic RAG 路由查询并返回带来源的测试规程、字段定义和指标规则
-    ↓ evidence_refs
 Executor 执行已批准的地面仿真任务
     ↓ job_ref
-Diagnoser 读取公开观测并形成故障候选
+检索字段与指标 → Diagnoser 读取公开观测，提出故障候选
     ↓ observation_ref / diagnosis_ref
-Verifier 检查字段、单位、引用和隐私边界
+检索核验依据 → Verifier 核对结果
     ↓
 结构化判断与分析评价报告
 ```
@@ -30,11 +38,11 @@ Verifier 检查字段、单位、引用和隐私边界
 
 ### 多智能体工作流
 
-Planner、Executor、Diagnoser、Verifier 和 Repairer 维护独立上下文。角色之间只传递 `plan_ref`、`job_ref`、`observation_ref`、`diagnosis_ref` 和公开摘要。`agent/handoff_protocol.py` 对角色边、字段白名单和交接预算做检查。
+[LangGraph 状态图](agent/langgraph_workflow.py) 描述角色调度，公开多智能体运行入口也提供 Python 编排路径。Planner、Executor、Diagnoser、Verifier 分阶段工作，Repairer 在可恢复错误时介入。角色之间只传递 `plan_ref`、`job_ref`、`observation_ref`、`diagnosis_ref` 和公开摘要。`agent/handoff_protocol.py` 对角色边、字段白名单和交接预算做检查。
 
 ### Agentic RAG
 
-RAG 保留 BGE-M3 dense 和 BM25 的混合召回。LangGraph 在召回之上增加查询路由、角色化查询改写、证据评分和有限重试。检索内容来自公开测试规程、观测字段、指标定义、工具契约和恢复规则。
+基础路径支持词项检索。配置向量索引后，可结合 BGE-M3 向量与 BM25 混合召回。LangGraph 在召回之上增加查询路由、角色化查询改写、证据评分和有限重试。检索内容来自公开测试规程、观测字段、指标定义、工具契约和恢复规则。
 
 ### MCP 工具边界
 
@@ -46,7 +54,7 @@ Harness 将任务、角色、工具、重试次数和工具预算写成运行契
 
 ### 受控仿真与评测
 
-默认场景是 Rascal 固定翼的未解锁 MANUAL 地面升降舵测试。系统计算 tracking RMSE、MAE、最大绝对误差和测量跨度。Mixed120 提供 60 个单故障仿真任务和 60 个多故障仿真任务，公开包只包含任务输入和观测，不包含评测真值。
+默认场景是 Rascal 固定翼的未解锁 MANUAL 地面升降舵测试。系统计算 tracking RMSE、MAE、最大绝对误差和测量跨度。Mixed120 提供 12 个正常、48 个单故障和 60 个多故障仿真任务，公开包只包含任务输入和观测，不包含评测真值。
 
 ## 快速开始
 
@@ -65,7 +73,7 @@ python examples/mock_demo.py
 python scripts/run_langgraph_smoke.py
 ```
 
-`mock_demo.py` 不启动仿真，也不请求外部模型。它只验证公开计划、MCP 工具边界和公开观测格式。
+`mock_demo.py` 不启动仿真，也不请求外部模型。它读取固定样例并校验公开计划。工具边界和观测格式另有单元测试。
 
 启动本地 MCP Streamable HTTP 服务：
 
