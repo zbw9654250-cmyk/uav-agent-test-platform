@@ -34,7 +34,7 @@ The online demo replays a fixed public mock trace. It shows the request, RAG evi
 
 ### Multi-agent workflow
 
-The [LangGraph state graph](agent/langgraph_workflow.py) describes role transitions. The public runner also provides a Python orchestration path. Planner, Executor, Diagnoser and Verifier work in stages. Repairer handles recoverable errors. Handoffs carry `plan_ref`, `job_ref`, `observation_ref`, `diagnosis_ref`, and public summaries. `agent/handoff_protocol.py` checks role edges, field allowlists, and handoff budgets.
+The [LangGraph state graph](agent/langgraph_workflow.py) describes role transitions. The public runner also provides a Python orchestration path. Planner, Executor, Diagnoser and Verifier work in stages. Repairer handles recoverable errors. Handoffs carry `plan_ref`, `job_ref`, `observation_ref`, `diagnosis_ref`, and public summaries. The [handoff protocol](agent/handoff_protocol.py) checks role transitions, required fields and the schema version. It filters sensitive keys from public summaries.
 
 ### Agentic RAG
 
@@ -46,7 +46,7 @@ The MCP registry assigns tools to roles and checks arguments, state, and public-
 
 ### Harness engineering
 
-The harness defines task, role, tool, retry, and tool-budget contracts. The evaluator checks handoff legality, public-data boundaries, and retry budgets, and can replay JSON traces.
+The [harness contract](docs/harness-engineering.md) defines role permissions, retry limits and a tool budget. The Python runner limits tools and turns per role, and Repairer bounds retries. The global tool budget applies when a caller uses `HarnessState.record_tool_call`. The runner does not call it on every dispatch. JSON replay checks the run ID, presence of the four main roles, handoff records and sensitive field names.
 
 ### Controlled simulation and evaluation
 

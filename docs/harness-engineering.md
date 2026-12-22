@@ -13,7 +13,9 @@
 
 `TaskSpec` 定义 `scenario_id`、允许的角色、允许的工具、最大修复次数和工具调用预算。`HarnessState` 记录运行 ID、工具计数、交接 ID 和事件。
 
-角色在进入工具调用前应通过策略检查。工具调用超过预算或不在角色白名单中会被拒绝。公开轨迹通过 `evaluate_trace` 检查角色顺序、交接边和私有字段。
+[公开 Python 入口](../agent/multi_agent.py) 用 `only_tools` 给每个角色分配工具，`run_role` 在派发前再次检查工具名。默认每个角色最多请求模型 3 轮，一轮可提出多次工具调用。[Repairer](../agent/repairer.py) 默认最多恢复 2 次，环境变量 `UAV_MAX_REPAIR_ATTEMPTS` 的有效范围为 0 至 3。
+
+[任务契约](../harness/contracts.py) 另设全局工具预算，默认 24 次。调用方需要在派发前调用 `HarnessState.record_tool_call`，它会检查工具名并在超额时抛出 `tool_budget_exhausted`。公开入口未统一接入该计数器，所以角色轮数和全局调用次数要分开看。
 
 ## 交接信封
 
@@ -25,7 +27,11 @@
 planner -> executor -> diagnoser -> verifier
 ```
 
-失败恢复允许 Repairer 回到 Planner、Executor 或 Diagnoser。没有其他隐式跳转。
+## 失败后从哪里继续
+
+[LangGraph 状态图](../agent/langgraph_workflow.py) 的默认节点用于验证流程。可向 `build_workflow(nodes)` 传入角色函数。Verifier 通过时结束，未通过时进入 Repairer。条件边把 `replan` 路由到 Planner，把 `retry_tool` 路由到 Executor，把 `retry_diagnosis` 路由到 Diagnoser。图中没有为 `requery_rag` 单设回边，未匹配的动作会结束。自定义节点需要自行执行恢复预算检查。
+
+[多角色脚本](../scripts/run_multi_agent.py) 调用 Python 编排。某一阶段缺少所需引用或观测校验失败时，流程把失败阶段和错误码交给 Repairer。允许继续的动作均由 `rerun_after_repair` 从 Planner 重新校验计划。恢复工具确认动作有效后，重跑也必须通过，才能记为 `repaired`。恢复只处理工作流，不改变模拟故障。
 
 ## 轨迹回放
 
@@ -37,4 +43,4 @@ from harness.replay import load_and_evaluate
 print(load_and_evaluate("runs/public_trace.json"))
 ```
 
-目前的评测是确定性的结构检查。要加入业务指标，可以在 `public_evidence` 中挂接任务成功率、证据覆盖率、工具延迟和修复次数等公开字段。
+[`evaluate_trace`](../harness/evaluator.py) 检查 `run_id`、四个主角色是否齐全、交接记录和敏感字段名。它不重建调用时序，也不重新计算工具和修复预算。诊断是否正确需要单独评测。

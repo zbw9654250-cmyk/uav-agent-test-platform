@@ -38,7 +38,7 @@ Executor 执行已批准的地面仿真任务
 
 ### 多智能体工作流
 
-[LangGraph 状态图](agent/langgraph_workflow.py) 描述角色调度，公开多智能体运行入口也提供 Python 编排路径。Planner、Executor、Diagnoser、Verifier 分阶段工作，Repairer 在可恢复错误时介入。角色之间只传递 `plan_ref`、`job_ref`、`observation_ref`、`diagnosis_ref` 和公开摘要。`agent/handoff_protocol.py` 对角色边、字段白名单和交接预算做检查。
+[LangGraph 状态图](agent/langgraph_workflow.py) 描述角色调度，公开多智能体运行入口也提供 Python 编排路径。Planner、Executor、Diagnoser、Verifier 分阶段工作，Repairer 在可恢复错误时介入。角色之间只传递 `plan_ref`、`job_ref`、`observation_ref`、`diagnosis_ref` 和公开摘要。[交接协议](agent/handoff_protocol.py) 检查角色之间能否交接、必填字段和协议版本，并过滤公开摘要中的敏感键。
 
 ### Agentic RAG
 
@@ -50,7 +50,7 @@ MCP registry 为每个角色登记可用工具，并检查参数、状态和公�
 
 ### Harness Engineering
 
-Harness 将任务、角色、工具、重试次数和工具预算写成运行契约。运行结束后，Evaluator 检查交接是否合法、是否越过公开数据边界、是否超过修复预算，并支持从 JSON 轨迹回放。
+[运行契约](docs/harness-engineering.md) 定义角色权限、修复次数和工具调用预算。公开 Python 入口按角色限制可用工具和对话轮数，Repairer 限制恢复次数。运行时可调用 `HarnessState.record_tool_call` 执行全局工具计数，当前入口未逐次接入这个计数器。回放 JSON 时，Evaluator 检查运行编号、四个主角色是否齐全、交接记录和敏感字段名。
 
 ### 受控仿真与评测
 
